@@ -43,7 +43,7 @@ public abstract class Product {
     }
 
     public void setUnitPrice(double unitPrice) {
-        if (unitPrice <= 0) {
+        if (!Double.isFinite(unitPrice) || unitPrice <= 0) {
           throw new IllegalArgumentException("Price must be greater than 0.");
         } this.unitPrice = unitPrice;
     }
@@ -63,7 +63,11 @@ public abstract class Product {
     public void addStock(int amount) {
         if (amount < 1) {
           throw new IllegalArgumentException("Amount must be at least 1.");
-        } this.quantity += amount;
+        }
+        if (amount > Integer.MAX_VALUE - quantity) {
+          throw new IllegalArgumentException("Stock quantity is too large.");
+        }
+        this.quantity += amount;
     }
 
     public void removeStock(int amount) {

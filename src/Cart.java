@@ -93,7 +93,7 @@ public class Cart {
 
     private CartLine findLine(Product product) {
         for (CartLine line : lines) {
-          if (line.product.getId().equals(product.getId())) {
+          if (line.product.getId().equalsIgnoreCase(product.getId())) {
             return line;
         }
       } return null;

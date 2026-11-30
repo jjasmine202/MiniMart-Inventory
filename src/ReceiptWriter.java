@@ -38,7 +38,10 @@ public class ReceiptWriter {
     public String buildReceipt(Cart cart, double discountAmount, double cash, LocalDateTime when) {
         if (cart == null || cart.isEmpty()) {
           throw new IllegalArgumentException("Your cart is empty.");
-        } 
+        }
+        if (when == null) {
+          throw new IllegalArgumentException("Receipt date is required.");
+        }
         
         if (Double.isNaN(cash) || Double.isInfinite(cash) || cash < 0) {
             throw new IllegalArgumentException("Invalid input. Try again.");
