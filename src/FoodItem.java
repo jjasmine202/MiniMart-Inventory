@@ -3,10 +3,10 @@ import java.time.format.DateTimeParseException;
 
 public class FoodItem extends Product {
 
-    private String expiryDate; // stored as text in YYYY-MM-DD format
+    private String expiryDate; //stored as text in YYYY-MM-DD format
 
     public FoodItem(String id, String name, double unitPrice, int quantity, int reorderLevel, String expiryDate) {
-        super(id, name, unitPrice, quantity, reorderLevel); // runs Product's constructor
+        super(id, name, unitPrice, quantity, reorderLevel); //runs Products constructor
         setExpiryDate(expiryDate);
     }
 
@@ -18,7 +18,7 @@ public class FoodItem extends Product {
         if (expiryDate == null) {
           throw new IllegalArgumentException("Expiry date cannot be blank.");
         } try {
-            LocalDate.parse(expiryDate.trim()); // checks the YYYY-MM-DD format
+            LocalDate.parse(expiryDate.trim()); //checks the YYYY-MM-DD format
         } catch (DateTimeParseException e) {
             throw new IllegalArgumentException("Expiry date must be in YYYY-MM-DD format.");
         } this.expiryDate = expiryDate.trim();
@@ -41,5 +41,15 @@ public class FoodItem extends Product {
         } if (isLowStock()) {
             return "Restock soon. Order small batches and check expiry dates.";
         } return "Stock is fine. Check expiry dates regularly.";
+    }
+
+    @Override
+    public String getCategoryDetailPrompt() {
+        return "New expiry date (YYYY-MM-DD): ";
+    }
+
+    @Override 
+    public Product withCategoryDetail(String newDetail) {
+        return new FoodItem(getId(), getName(), getUnitPrice(), getQuantity(), getReorderLevel(), newDetail);
     }
 }

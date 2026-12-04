@@ -89,4 +89,6 @@ public abstract class Product {
     public abstract String getCategory();
     public abstract String getCategoryDetails();
     public abstract String getRestockAdvice();
+    public abstract String getCategoryDetailPrompt();
+    public abstract Product withCategoryDetail(String newDetail);
 }

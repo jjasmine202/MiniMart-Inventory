@@ -33,4 +33,14 @@ public class ToiletryItem extends Product {
           return "Restock soon. Reorder from the same brand supplier.";
         } return "Stock is fine. Toiletries do not expire quickly.";
     }
+
+    @Override 
+    public String getCategoryDetailPrompt() {
+        return "New brand: ";
+    }
+
+    @Override 
+    public Product withCategoryDetail(String newDetail) {
+        return new ToiletryItem(getId(), getName(), getUnitPrice(), getQuantity(), getReorderLevel(), newDetail);
+    }
 }

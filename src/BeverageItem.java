@@ -35,4 +35,25 @@ public class BeverageItem extends Product {
         }
         return "Stock is fine. Keep cold drinks near the front.";
     }
+
+    @Override 
+    public String getCategoryDetailPrompt() {
+        return "New volume in ml: ";
+    }
+
+    @Override 
+    public Product withCategoryDetail(String newDetail) {
+        if(newDetail == null) {
+            throw new IllegalArgumentException("Volume must be a whole number.");
+        }
+
+        int newVolume;
+        try{
+            newVolume = Integer.parseInt(newDetail.trim());
+           } catch(NumberFormatException e) {
+            throw new IllegalArgumentException("Volume must be a whole number.");
+        } 
+
+        return new BeverageItem(getId(), getName(), getUnitPrice(), getQuantity(), getReorderLevel(), newVolume);
+    }
 }
