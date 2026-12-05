@@ -86,9 +86,9 @@ public abstract class Product {
         return unitPrice * quantity;
     }
 
-    public abstract String getCategory();
+    public abstract String getCategory(); 
     public abstract String getCategoryDetails();
     public abstract String getRestockAdvice();
     public abstract String getCategoryDetailPrompt();
-    public abstract Product withCategoryDetail(String newDetail);
+    public abstract Product withCategoryDetail(String newDetail); 
 }
